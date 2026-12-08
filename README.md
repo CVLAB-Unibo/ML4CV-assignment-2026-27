@@ -116,6 +116,3 @@ A non-exhaustive list of papers on V-COCO to guide your design and benchmark exp
 
 **Q: Can I clone a GitHub repository and submit that code?**  
 A: Your pipeline should be built and understood by you. You may integrate specific architectural modules from public repositories (with clear citation), but cloning an entire HOI repository will heavily penalize your grade.
-
-**Q: Can I use a COCO-pretrained detector whose training set overlaps with V-COCO?**  [TODO]
-A: V-COCO's `train`, `val`, and `test` splits are drawn from MS-COCO `train2014` and `val2014`. Specifically, V-COCO `test` comes from MS-COCO `val2014`. To avoid data leakage into the test set, **do not** use detector weights trained on MS-COCO `val2014` (standard `torchvision` / COCO 2017 `train2017` models are trained on 118k images that include most of `val2014`, so if you use them, explicitly note this in your report—or even better, use a detector trained strictly on `train2014` or report your detector's box AP separately).
