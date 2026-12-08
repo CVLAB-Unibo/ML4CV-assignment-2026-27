@@ -37,7 +37,7 @@ You will work with **V-COCO (Verbs in COCO)** [1], a subset of MS-COCO 2014 anno
 
 </p>
 
-The pre-packaged dataset (containing only the 10,346 required MS-COCO images and the V-COCO annotation files) is available at **[this link]**. [TODO kaggle]
+The pre-packaged dataset (containing only the 10,346 required MS-COCO images and the V-COCO annotation files) is available at **[this link](https://www.kaggle.com/datasets/edoardomerli/v-coco)**.
 
 ## Rules
 
@@ -73,7 +73,7 @@ If you use Kaggle, you may upload your weights as a public Kaggle Dataset and at
 
 ### How to submit
 
-Submit your files through the dedicated assignment submission form on **Virtuale** [TODO]. Virtuale enforces a maximum of **20 files** and **20 MB per file**. If any file (such as model weights) exceeds 20 MB, upload it to your institutional **OneDrive** and include a public download link in your `README.md`.
+Submit your files through the dedicated assignment submission form on **Virtuale**. Virtuale enforces a maximum of **20 files** and **20 MB per file**. If any file (such as model weights) exceeds 20 MB, upload it to your institutional **OneDrive** and include a public download link in your `README.md`.
 
 ### When to submit
 
@@ -90,8 +90,8 @@ Your work will be evaluated along four equally important axes:
    * **AP (Scenario 1):** Stricter protocol—when an action has a missing/occluded target object, the model must explicitly predict an empty object box.
    * **AP (Scenario 2):** Relaxed protocol—missing/occluded target objects are ignored during matching.
    * *Note:* A predicted `(human, object, verb)` triplet is a true positive if **both** the human box and object box have $\text{IoU} \ge 0.5$ with ground truth and the verb role matches.
-   * Consult the reference papers below (e.g., Table 4 of [4]) for realistic performance ranges across two-stage, one-stage, and CLIP-based models.
-   * **Important:** To guarantee uniform evaluation across all submissions, you **must** evaluate your predictions using the provided **`eval_vcoco.py`** wrapper (built on the official `VCOCOeval` script [1] [TODO]).
+   * Consult the reference papers below (e.g., Table 4 of [5]) for realistic performance ranges across two-stage, one-stage, and CLIP-based models.
+   * **Important:** To guarantee uniform evaluation across all submissions, you **must** evaluate your predictions using the provided **`eval_vcoco.py`** script (built on the official `VCOCOeval` script [1]).
 3. **Experimental procedure:** Do not present only a single final model. Conduct **1–2 meaningful ablation studies** that empirically verify your design choices.
    * *Valid variations:* architecture modification, change of pretrained model backbone, change of loss function, comparing a two-stage pipeline against a one-stage model.
    * *Not valid as a standalone variation:* simple hyperparameter tuning (learning rate, batch size, number of epochs).
