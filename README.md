@@ -90,7 +90,7 @@ Your work will be evaluated along four equally important axes:
    * **AP (Scenario 1):** Stricter protocol—when an action has a missing/occluded target object, the model must explicitly predict an empty object box.
    * **AP (Scenario 2):** Relaxed protocol—missing/occluded target objects are ignored during matching.
    * *Note:* A predicted `(human, object, verb)` triplet is a true positive if **both** the human box and object box have $\text{IoU} \ge 0.5$ with ground truth and the verb role matches.
-   * Consult the reference papers below (e.g., Table 4 of [5]) for realistic performance ranges across two-stage, one-stage, and CLIP-based models.
+   * Consult the reference papers below (e.g., Table 4 of [4]) for realistic performance ranges across two-stage, one-stage, and CLIP-based models.
    * **Important:** To guarantee uniform evaluation across all submissions, you **must** evaluate your predictions using the provided **`eval_vcoco.py`** wrapper (built on the official `VCOCOeval` script [1] [TODO]).
 3. **Experimental procedure:** Do not present only a single final model. Conduct **1–2 meaningful ablation studies** that empirically verify your design choices.
    * *Valid variations:* architecture modification, change of pretrained model backbone, change of loss function, comparing a two-stage pipeline against a one-stage model.
@@ -104,16 +104,14 @@ Keep in mind that this is **not a leaderboard challenge**: points 3 and 4 carry 
 
 ---
 
-## References [TODO]
+## References
 
 A non-exhaustive list of foundational and recent papers on V-COCO to guide your design and benchmark expectations:
 
-1. **Gupta & Malik**, *"Visual Semantic Role Labeling"*, arXiv:1505.04474, 2015. *(V-COCO dataset & official evaluation)*
-2. **Gao et al.**, *"iCAN: Instance-Centric Attention Network for Human-Object Interaction Detection"*, BMVC 2018. *(Classic two-stage baseline with spatial maps)*
-3. **Tamura et al.**, *"QPIC: Query-Based Pairwise Human-Object Interaction Detection with Image-Wide Contextual Information"*, CVPR 2021. *(One-stage DETR baseline)*
-4. **Zhang et al.**, *"Efficient Two-Stage Detection of Human-Object Interactions with a Novel Unary-Pairwise Transformer" (UPT)*, CVPR 2022. *(Strong T4-friendly two-stage Transformer)*
-5. **Ning et al.**, *"HOICLIP: Efficient Knowledge Transfer for HOI Detection with Vision-Language Models"*, CVPR 2023. *(See Table 4 for a comprehensive V-COCO SOTA comparison)*
-6. **Zhang et al.**, *"Exploring Structure-Aware Transformer Over Interaction Proposals for Human-Object Interaction Detection" (STIP)*, ICCV 2023.
+1. **Gupta & Malik**, *"Visual Semantic Role Labeling"*, arXiv:1505.04474, 2015.
+2. **Tamura et al.**, *"QPIC: Query-Based Pairwise Human-Object Interaction Detection with Image-Wide Contextual Information"*, CVPR 2021.
+3. **Zhang et al.**, *"Efficient Two-Stage Detection of Human-Object Interactions with a Novel Unary-Pairwise Transformer" (UPT)*, CVPR 2022.
+4. **Ning et al.**, *"HOICLIP: Efficient Knowledge Transfer for HOI Detection with Vision-Language Models"*, CVPR 2023.
 
 ---
 
