@@ -20,13 +20,11 @@ Your goal is to implement a model that tackles **HOI Detection** on the **V-COCO
   <img src="vcoco.png" />
 </p>
 
-Note that V-COCO includes both **transitive interactions** (e.g., *hold*, *ride*, *eat_obj*, *cut_instr*) and **intransitive actions** without a target object (*walk*, *smile*, *stand*, *run*).
+Note that V-COCO includes both **transitive interactions** (e.g. *hold*, *ride*, *eat_obj*, *cut_instr*) and **intransitive actions** without a target object (*walk*, *smile*, *stand*, *run*).
 
 ## Dataset
 
 You will work with **V-COCO (Verbs in COCO)** [1], a subset of MS-COCO 2014 annotated with human–object interactions. The dataset contains **10,346 images** and **16,199 annotated human instances** spanning **80 COCO object categories** and **26 action verbs** (29 semantic roles when distinguishing object vs. instrument roles, such as `cut_obj` and `cut_instr`).
-
-<p align="center">
 
 | Split | # Images | Usage |
 | :--- | :---: | :--- |
@@ -34,8 +32,6 @@ You will work with **V-COCO (Verbs in COCO)** [1], a subset of MS-COCO 2014 anno
 | **Val** | 2,867 | Validation & ablation studies *(may be used for final training only after selecting your final design)* |
 | **Test** | 4,946 | Final evaluation only (never use for training or model selection) |
 | **Total** | **10,346** | |
-
-</p>
 
 The pre-packaged dataset (containing only the 10,346 required MS-COCO images and the V-COCO annotation files) is available at **[this link](https://www.kaggle.com/datasets/edoardomerli/v-coco)**.
 
@@ -50,8 +46,9 @@ You are allowed to use any approach of your choice, either existing, re-adapted 
 
 **Important constraints:**
 * **Teams are not allowed:** the assignment must be done individually.
-* **No end-to-end pretrained HOI checkpoints:** You may use pretrained *object detectors* (trained on COCO detection) and *vision-language encoders* (e.g., CLIP), but you **must not** load weights already trained on HOI datasets (V-COCO or HICO-DET). The interaction-reasoning component must be trained by you.
-* **AI Policy (A.Y. 2026–2027):** Limited, non-substantial use of AI tools is allowed for support (e.g., debugging, documentation). Generating the full assignment or substantial portions of the codebase with AI is not permitted. Any use of AI tools must be **explicitly disclosed** in your notebook. You are fully responsible for your submitted code; significant discrepancies between disclosed AI usage and the submission may result in a supplementary oral examination when sitting for the theoretical exam.
+* **No end-to-end pretrained HOI checkpoints:** You may use pretrained *object detectors* (trained on COCO detection) and *vision-language encoders* (e.g. CLIP), but you **must not** load weights already trained on HOI datasets (V-COCO or HICO-DET). The interaction-reasoning component must be trained by you.
+* **Pretrained object detectors & COCO-2017 overlap:** You are allowed to use standard off-the-shelf object detectors pretrained on MS-COCO 2017 (e.g. `torchvision` Faster R-CNN, HuggingFace DETR, YOLO), following standard practice in the V-COCO literature. Note that MS-COCO `train2017` partially overlaps with MS-COCO `val2014` (from which V-COCO `test` is drawn): while these weights have never seen HOI interaction labels, you should briefly acknowledge this overlap in your report—and you must **never** fine-tune any part of your pipeline (detector or interaction head) on V-COCO `test` images.
+* **AI Policy (A.Y. 2026–2027):** Limited, non-substantial use of AI tools is allowed for support (e.g. debugging, documentation). Generating the full assignment or substantial portions of the codebase with AI is not permitted. Any use of AI tools must be **explicitly disclosed** in your notebook. You are fully responsible for your submitted code; significant discrepancies between disclosed AI usage and the submission may result in a supplementary oral examination when sitting for the theoretical exam.
 
 ---
 
@@ -85,12 +82,12 @@ Submit the assignment **before** emailing Prof. Salti to schedule your oral exam
 
 Your work will be evaluated along four equally important axes:
 
-1. **Qualitative results:** Visual examples on the V-COCO **test set** showing detected `(human, object, verb)` triplets with confidence scores, including both **success cases** and **failure cases** (e.g., crowded scenes, missed pairings, verb confusion) with brief commentary.
+1. **Qualitative results:** Visual examples on the V-COCO **test set** showing detected `(human, object, verb)` triplets with confidence scores, including both **success cases** and **failure cases** (e.g. crowded scenes, missed pairings, verb confusion) with brief commentary.
 2. **Quantitative results (metrics):** Official V-COCO **Role Average Precision** under both standard scenarios:
    * **AP (Scenario 1):** Stricter protocol—when an action has a missing/occluded target object, the model must explicitly predict an empty object box.
    * **AP (Scenario 2):** Relaxed protocol—missing/occluded target objects are ignored during matching.
    * *Note:* A predicted `(human, object, verb)` triplet is a true positive if **both** the human box and object box have $\text{IoU} \ge 0.5$ with ground truth and the verb role matches.
-   * Consult the reference papers below (e.g., Table 4 of [5]) for realistic performance ranges across two-stage, one-stage, and CLIP-based models.
+   * Consult the reference papers below (e.g. Table 4 of [4]) for realistic performance ranges across two-stage, one-stage, and CLIP-based models.
    * **Important:** To guarantee uniform evaluation across all submissions, you **must** evaluate your predictions using the provided **`eval_vcoco.py`** script (built on the official `VCOCOeval` script [1]).
 3. **Experimental procedure:** Do not present only a single final model. Conduct **1–2 meaningful ablation studies** that empirically verify your design choices.
    * *Valid variations:* architecture modification, change of pretrained model backbone, change of loss function, comparing a two-stage pipeline against a one-stage model.
@@ -106,7 +103,7 @@ Keep in mind that this is **not a leaderboard challenge**: points 3 and 4 carry 
 
 ## References
 
-A non-exhaustive list of foundational and recent papers on V-COCO to guide your design and benchmark expectations:
+A non-exhaustive list of papers on V-COCO to guide your design and benchmark expectations:
 
 1. **Gupta & Malik**, *"Visual Semantic Role Labeling"*, arXiv:1505.04474, 2015.
 2. **Tamura et al.**, *"QPIC: Query-Based Pairwise Human-Object Interaction Detection with Image-Wide Contextual Information"*, CVPR 2021.
