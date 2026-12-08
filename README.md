@@ -2,7 +2,7 @@
 University of Bologna, A.Y. 2026–2027.  
 `edoardo.merli2@unibo.it`
 
-🚨 *You can submit this assignment until January 31st 2028. After this date, you must complete the 2027–2028 A.Y. assignment instead.* 🚨
+🚨 *You can submit this assignment until February 28th 2028. After this date, you must complete the 2027–2028 A.Y. assignment instead.* 🚨
 
 ---
 
@@ -16,7 +16,9 @@ This problem is known in the literature as **Human-Object Interaction (HOI) Dete
 
 Your goal is to implement a model that tackles **HOI Detection** on the **V-COCO** benchmark: given an input image, predict a set of `(human_bbox, object_bbox, action_role, confidence)` detections.
 
-[TODO qualitatives]
+<p id="vcoco" align="center">
+  <img src="vcoco.png" />
+</p>
 
 Note that V-COCO includes both **transitive interactions** (e.g., *hold*, *ride*, *eat_obj*, *cut_instr*) and **intransitive actions** without a target object (*walk*, *smile*, *stand*, *run*).
 
