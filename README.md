@@ -26,12 +26,16 @@ Note that V-COCO includes both **transitive interactions** (e.g., *hold*, *ride*
 
 You will work with **V-COCO (Verbs in COCO)** [1], a subset of MS-COCO 2014 annotated with human–object interactions. The dataset contains **10,346 images** and **16,199 annotated human instances** spanning **80 COCO object categories** and **26 action verbs** (29 semantic roles when distinguishing object vs. instrument roles, such as `cut_obj` and `cut_instr`).
 
+<p align="center">
+
 | Split | # Images | Usage |
 | :--- | :---: | :--- |
 | **Train** | 2,533 | Model training |
-| **Val** | 2,867 | Validation & ablation studies *(may be merged into `trainval` for final training only after selecting your final design)* |
+| **Val** | 2,867 | Validation & ablation studies *(may be used for final training only after selecting your final design)* |
 | **Test** | 4,946 | Final evaluation only (never use for training or model selection) |
 | **Total** | **10,346** | |
+
+</p>
 
 The pre-packaged dataset (containing only the 10,346 required MS-COCO images and the V-COCO annotation files) is available at **[this link]**. [TODO kaggle]
 
@@ -62,7 +66,7 @@ You must submit the following files:
    * The **first cell** must contain your **student ID, full name, institutional email, and AI usage disclosure**.
 2. The saved weights of your model(s) (`.pt` / `.pth`).
 3. A **`README.md`** describing your project structure and exact instructions to reproduce inference (specify whether to run locally, on Colab or on Kaggle).
-4. If running locally, a **`requirements.txt`** listing all required packages.
+4. If running locally, a `requirements.txt` listing all required packages.
 5. Any additional helper scripts needed to run `main.ipynb`.
 
 If you use Kaggle, you may upload your weights as a public Kaggle Dataset and attach it to your notebook, as shown in the hands-on sessions.
@@ -86,7 +90,7 @@ Your work will be evaluated along four equally important axes:
    * **AP (Scenario 1):** Stricter protocol—when an action has a missing/occluded target object, the model must explicitly predict an empty object box.
    * **AP (Scenario 2):** Relaxed protocol—missing/occluded target objects are ignored during matching.
    * *Note:* A predicted `(human, object, verb)` triplet is a true positive if **both** the human box and object box have $\text{IoU} \ge 0.5$ with ground truth and the verb role matches.
-   * Consult the reference papers below (e.g., Table 4 of [5] or Table 1 of [6]) for realistic performance ranges across two-stage, one-stage, and CLIP-based models (typically ~45%–55% AP (scenario 1) for solid two-stage baselines, up to ~60%–67% for modern Transformer/CLIP architectures).
+   * Consult the reference papers below (e.g., Table 4 of [5]) for realistic performance ranges across two-stage, one-stage, and CLIP-based models.
    * **Important:** To guarantee uniform evaluation across all submissions, you **must** evaluate your predictions using the provided **`eval_vcoco.py`** wrapper (built on the official `VCOCOeval` script [1] [TODO]).
 3. **Experimental procedure:** Do not present only a single final model. Conduct **1–2 meaningful ablation studies** that empirically verify your design choices.
    * *Valid variations:* architecture modification, change of pretrained model backbone, change of loss function, comparing a two-stage pipeline against a one-stage model.
@@ -109,7 +113,7 @@ A non-exhaustive list of foundational and recent papers on V-COCO to guide your 
 3. **Tamura et al.**, *"QPIC: Query-Based Pairwise Human-Object Interaction Detection with Image-Wide Contextual Information"*, CVPR 2021. *(One-stage DETR baseline)*
 4. **Zhang et al.**, *"Efficient Two-Stage Detection of Human-Object Interactions with a Novel Unary-Pairwise Transformer" (UPT)*, CVPR 2022. *(Strong T4-friendly two-stage Transformer)*
 5. **Ning et al.**, *"HOICLIP: Efficient Knowledge Transfer for HOI Detection with Vision-Language Models"*, CVPR 2023. *(See Table 4 for a comprehensive V-COCO SOTA comparison)*
-6. **Zhang et al.**, *"Exploring Structure-Aware Transformer Over Interaction Proposals for Human-Object Interaction Detection" (PViC)*, ICCV 2023.
+6. **Zhang et al.**, *"Exploring Structure-Aware Transformer Over Interaction Proposals for Human-Object Interaction Detection" (STIP)*, ICCV 2023.
 
 ---
 
