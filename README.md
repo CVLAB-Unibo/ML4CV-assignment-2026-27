@@ -78,7 +78,7 @@ Submit the assignment **before** emailing Prof. Salti to schedule your oral exam
 
 ---
 
-## Evaluation [TODO]
+## Evaluation
 
 Your work will be evaluated along four equally important axes:
 
