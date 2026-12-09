@@ -97,6 +97,7 @@ Your work will be evaluated along four equally important axes:
 
 Keep in mind that this is **not a leaderboard challenge**: points 3 and 4 carry as much weight as points 1 and 2. The assignment is graded out of **10 points**, summed with the oral exam (**22 points**) for a maximum of 32 (30 cum laude).
 
+>[!WARNING]
 > **Warning:** Points 1 and 2 are graded exclusively on the outputs displayed inside your submitted `main.ipynb`. No additional code will be written during grading to extract metrics or plot predictions, so make sure that all quantitative tables and qualitative visualizations are clearly rendered in the notebook.
 
 ---
