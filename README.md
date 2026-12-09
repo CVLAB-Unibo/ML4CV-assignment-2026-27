@@ -10,7 +10,7 @@ University of Bologna, A.Y. 2026–2027.
 
 Modern object detectors and vision-language models excel at answering *"what is in the image and where is it?"*, yet real-world visual understanding often requires reasoning about **how entities interact**. Detecting a person and a bicycle in the same frame is not enough to tell whether the person is *riding* the bicycle, *carrying* it, or simply *walking* past it.
 
-This problem is known in the literature as **Human-Object Interaction (HOI) Detection**. Given an unconstrained scene image, an HOI detector must simultaneously localize all humans, localize the objects they interact with, and classify the semantic interaction (verb) connecting each `(human, object)` pair.
+This problem is known in the literature as **Human-Object Interaction (HOI) Detection**. Given a scene image, an HOI detector must simultaneously localize all humans, localize the objects they interact with, and classify the semantic interaction (verb) connecting each `(human, object)` pair.
 
 ## Goal
 
@@ -59,7 +59,7 @@ You are allowed to use any approach of your choice, either existing, re-adapted 
 You must submit the following files:
 
 1. A notebook called **`main.ipynb`**. You can either put all code inside the notebook or organize it into Python scripts imported by the notebook, using the notebook for execution, visualizations and discussion.
-   * The notebook must be runnable: disable training (if training code is kept in the notebook) and load saved weights to run inference and evaluation.
+   * The notebook must be runnable: disable training and load saved weights to run inference and evaluation.
    * The **first cell** must contain your **student ID, full name, institutional email, and AI usage disclosure**.
 2. The saved weights of your model(s) (`.pt` / `.pth`).
 3. A **`README.md`** describing your project structure and exact instructions to reproduce inference (specify whether to run locally, on Colab or on Kaggle).
